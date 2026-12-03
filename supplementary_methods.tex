@@ -1,0 +1,270 @@
+% Supplementary Methods. No student writing is reproduced. Every example is a
+% paraphrase.
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[skip=6pt]{caption}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+
+\title{Supplementary Methods\\[4pt]
+\large What Follows First Component Attainment? Claim and Evidence Revision
+under Component-Level Automated Feedback}
+\author{Liujing Ren, Meng Xia, Boxing Li, Emily LeBlanc}
+\date{}
+
+\begin{document}
+\maketitle
+
+This document provides the four items that the article refers to as the
+supplementary methods. No student writing is reproduced. All examples are
+paraphrased.
+
+%----------------------------------------------------------------------------
+\section{Rating Criteria}
+\label{s:rubric}
+
+Table~\ref{t:rubric} gives the criteria for the five rubric dimensions. The
+Claim, Evidence, and Reasoning rows repeat Table~1 of the article.
+
+\begin{table}[!htbp]
+\caption{Rating criteria for the five rubric dimensions.}
+\label{t:rubric}
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.1cm}XXX@{}}
+\toprule
+\textbf{Dimension} & \textbf{Beginning} & \textbf{Developing} & \textbf{Advanced} \\
+\midrule
+Claim &
+No specific claim or main idea &
+Claim is suggested but unclear, incomplete, or does not fully answer the prompt &
+Specific claim clearly focuses the writing and fully answers the prompt \\
+\addlinespace
+Evidence &
+Evidence is absent, unrelated, or insufficient &
+Some evidence supports the claim, but it is incomplete, weakly connected, or insufficiently varied &
+Well-chosen, relevant evidence supports a thorough explanation of the topic \\
+\addlinespace
+Reasoning &
+Details lack clear explanations of how they support the claim &
+Some explanations connect details to the claim, but others remain unclear &
+Detailed explanations and precise language effectively link evidence to the claim \\
+\addlinespace
+Coherence &
+No introduction, clear organizational plan, or conclusion related to the argument &
+Introduction, organization, and conclusion are present, but they are underdeveloped, inconsistent, or do not fully follow from the argument &
+Well-crafted introduction, clear and logical organization of reasons and evidence, and a conclusion that builds on the argument \\
+\addlinespace
+Audience Appeal &
+No formal style, and basic conventions need support &
+Formal style is not maintained consistently, and errors in conventions sometimes make the writing hard to read &
+Well-chosen language maintains a formal style, with skillful command of conventions and very few errors \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%----------------------------------------------------------------------------
+\section{Edit Matching and Attribution}
+\label{s:edits}
+
+\paragraph{Labels.}
+The platform split each draft into numbered sentences and labeled sentences
+as Claim, Evidence, or Reasoning. A sentence could carry more than one label.
+Evidence and Reasoning labels referred to sentence numbers. The Claim label
+was located by matching its text in the draft. Sequences in which a label in
+any draft could not be located uniquely were excluded.
+
+\paragraph{Matching.}
+Consecutive drafts were aligned word by word with the
+\texttt{SequenceMatcher} class of the Python \texttt{difflib} module. Each
+contiguous run of inserted, deleted, or replaced words was one edit event.
+Words were compared without regard to case or punctuation. An exact move was
+a block of at least three words deleted in one place and inserted unchanged
+in another. Exact moves were not counted. Text that was moved and also
+reworded counted as a deletion and an addition.
+
+\paragraph{Attribution.}
+Deleted words were attributed to every component labeled on the deleted text
+in the earlier draft. Added words were attributed to a component when its
+label was on the text they replaced, on the sentence into which they were
+inserted, or on the resulting text in the later draft. An event could count
+toward more than one component. A component was coded as edited in a
+transition when at least one added or deleted word was attributed to it.
+
+%----------------------------------------------------------------------------
+\section{Coding Framework}
+\label{s:codes}
+
+\paragraph{Units.}
+A problem was one specific gap with a stated scope, such as the claim
+sentence, a paragraph, or the whole text. Each problem kept one identifier
+through later drafts. A feedback request was one request that could be
+carried out on its own, so a comment could hold several. A modification was
+the smallest change in the text whose function in the argument could be
+judged. Codes within a category were not mutually exclusive. Platform ratings
+were not a basis for P, M, or O codes. Table~\ref{t:codes} gives the decision
+rule and the main boundary for each code.
+
+\begin{small}
+\begin{longtable}{@{}L{3.1cm}L{8.4cm}L{4.1cm}@{}}
+\caption{Codes used in the qualitative analysis.}\label{t:codes}\\
+\toprule
+\textbf{Code} & \textbf{Decision rule and boundary} & \textbf{Paraphrased example} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Code} & \textbf{Decision rule and boundary} & \textbf{Paraphrased example} \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textit{Problems (P), identified at D0 or arising later}} \\
+\addlinespace[2pt]
+P1 No identifiable claim &
+Within the stated scope there is only a question, prompt wording, an empty template slot, or a fragment, or a topic is announced without an answer. A conditional or middle position counts as a position. &
+The prompt asks whether a decision was justified, and the opening only narrates what happened. \\
+\addlinespace
+P2 Claim does not answer the prompt &
+An answer can be identified, but it answers a different question or leaves out a part that the prompt explicitly requires. Lack of concision alone is not P2. &
+The prompt asks for the best and the worst invention, and the claim names only the best. \\
+\addlinespace
+P3 Insufficient evidence &
+The facts or examples needed to support a stated claim are missing, are only empty slots or fragments, or do not cover the sources that the prompt requires. A single piece of evidence, or the lack of a quotation or a source, does not establish P3 on its own. &
+The claim lists three actions, and one general sentence supports them. \\
+\addlinespace
+P4 Claim--evidence mismatch &
+The material cannot support the current claim, goes beyond its scope, or contradicts it without being addressed. Opposing material used as a rebuttal or qualification is not P4. &
+The claim opposes a policy, and the material inserted from the source argues for it. \\
+\addlinespace
+P5 Missing explanation of how the evidence supports the claim &
+A relation between the claim and the material can be established, but the text does not state the key reasoning or offers only a stock phrase. If the material itself is unsuitable, P4 is considered first. &
+The essay lists the hardships of a job and does not say why they make the job not worthwhile. \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Feedback requests (F), from D0 onward}} \\
+\addlinespace[2pt]
+F1 Wording or form &
+The comment asks the student to delete an opening phrase, correct spelling, or state a sentence more directly. &
+\\
+\addlinespace
+F2 Develop one component &
+The comment asks the student to take a position, answer the prompt, or add an example or a specific reason, without asking for one component to be checked against the other. &
+\\
+\addlinespace
+F3 Explain how evidence supports the claim &
+The comment asks why or how the material supports the claim, or asks for a reason or a chain of reasoning. It does not ask the student to change the claim or replace the material. &
+\\
+\addlinespace
+F4 Check whether claim and evidence match &
+The comment states that the material and the claim do not match, or asks the student to rewrite or narrow the claim from the existing material, or to adjust which material is used. A general reminder to make the evidence support the claim is F3. &
+\\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Modifications (M), after D0}} \\
+\addlinespace[2pt]
+M1 Wording or form &
+Spelling, grammar, punctuation, or tone markers change, and the central proposition, its scope, the reasons, and the function of the material stay the same. Deleting a negation, changing the scope, or adding a reason is not M1. &
+An opinion marker is removed. \\
+\addlinespace
+M2 Restate prompt or insert stock phrases &
+Prompt or feedback keywords, a topic label, or a phrase stating that the evidence supports the claim is added, with no specific answer, reason, or explanation. If a specific answer is also written, M3 or M5 applies. &
+A phrase from the prompt is inserted into the claim without saying how it applies. \\
+\addlinespace
+M3 Form or change the claim &
+An answer is added, the position, reason, object, scope, or qualification changes, or the claim is derived from or narrowed to the existing material. The result may still be off task. A pure relocation is M7. &
+A statement of what some people think becomes the writer's own position. \\
+\addlinespace
+M4 Add, delete, or replace evidence &
+Facts, quotations, examples, or descriptions are added, deleted, or replaced. The new material need not be relevant or sound, which the P and O codes judge. &
+A quotation from the source text is added. \\
+\addlinespace
+M5 Add or revise explanation &
+A specific cause, consequence, comparison, or inference appears that tries to connect the material and the claim. A statement only that the evidence supports the claim is not M5. An insufficient or mistaken explanation is still M5. &
+A sentence is added on why a requirement protects a right. \\
+\addlinespace
+M6 Change the role of evidence &
+Existing material is recast as support, rebuttal, qualification, or a weighing of two sides, and the change of role is visible in the text. Adding a transition word or moving a sentence is not M6. &
+A reason that ran against the claim is rewritten as an opposing view and answered. \\
+\addlinespace
+M7 Move or restore content &
+The proposition and its role stay the same. Only the position or order changes, or content deleted earlier returns. A changed platform label on unchanged text is not a modification. &
+The claim moves from the end to the beginning. \\
+\addlinespace
+M8 Template or fragment edits &
+Empty slots, fragments, or template frames change, and no identifiable proposition or specific material results. A meaningful claim or fact entered into a template is M3 or M4. &
+One template replaces another, and the evidence slot stays empty. \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Outcomes (O), status of each problem at the last draft}} \\
+\addlinespace[2pt]
+Resolved &
+The coder points to the content in the later draft that removes the gap. An Advanced rating is not a basis for this code. & \\
+\addlinespace
+Partly resolved &
+The coder states the part that improved and the part that remains. & \\
+\addlinespace
+Persistent &
+The original gap still holds in the same scope. The student may have changed the text. & \\
+\addlinespace
+Uncertain or inapplicable &
+Uncertain applies when the evidence is insufficient for a judgment. Inapplicable applies when the problem was not present or there was no later draft. & \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\paragraph{Size of the change at D0.}
+Coders judged the change from the previous draft to D0 in four categories.
+\textit{None} meant that no word was added or deleted. \textit{Other only}
+meant that only other parts of the draft changed. \textit{Minimal} meant that
+a few words, punctuation marks, stance markers, or connectives changed in the
+first-attaining component and its proposition did not. \textit{Substantive}
+meant that the proposition, reasons, or material of that component changed.
+
+\paragraph{Overall fit.}
+Coders also judged whether the claim and evidence fit together at the last
+draft, recorded as yes, partly, or no. The standard was that the claim states
+what the evidence as a whole supports and that each piece of evidence relates
+to the claim.
+
+\paragraph{Screening.}
+A case was flagged when a draft was suddenly replaced by a large block of
+text of uncertain origin. Signs included an abrupt shift in style, terms or
+subheadings not used before, or text that addressed the writer in a tutoring
+voice. Copied source text that the student went on revising was not flagged.
+
+%----------------------------------------------------------------------------
+\section{P4 and P5 Coding Disagreements}
+\label{s:agreement}
+
+Table~\ref{t:p4p5} lists the mismatch (P4) and missing-explanation (P5) codes
+in the 11 cases coded by the second coder. The codes differed in six cases.
+In four of them, the reviewed codes recorded a mismatch and the second coder
+recorded only a missing explanation. The second coder judged that the
+evidence could support the claim and that the link was left unexplained. The
+reviewed codes judged that the evidence addressed a different point from the
+claim. With the two codes combined, both recorded a connection problem in the
+same ten cases and none in the eleventh.
+
+\begin{table}[!htbp]
+\caption{P4 and P5 codes in the 11 double-coded cases.}
+\label{t:p4p5}
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.9cm}L{2.0cm}L{2.0cm}X@{}}
+\toprule
+Case & Reviewed codes & Second coder & Difference \\
+\midrule
+C01 & P4 & P5 & Reviewed codes: the claim and the support concern different settings. Second coder: the evidence is relevant, and how it supports the claim is not explained. \\
+C03 & P5 & P5 & None. \\
+C08 & P5 & P5 & None. \\
+C16 & P5 & P5 & None. \\
+C21 & P4 & P4, P5 & Both recorded a mismatch. The second coder also recorded a missing explanation. \\
+C25 & P4 & P5 & Reviewed codes: the evidence shows that a problem exists and does not bear on the actions the claim recommends. Second coder: the link is not explained. \\
+E05 & P4 & P5 & Reviewed codes: the material concerns a different question from the claim. Second coder: the reasoning is weak. \\
+E07 & Neither & Neither & None. \\
+E11 & P4, P5 & P5 & Both recorded a missing explanation. The reviewed codes also recorded remarks that ran against the claim and were not treated as a concession. \\
+E20 & P4 & P4, P5 & Both recorded a mismatch. The second coder also recorded a missing explanation. \\
+E22 & P5 & P5 & None. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
