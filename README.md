@@ -2,7 +2,7 @@
 
 Supplementary methods for the paper
 
-> Liujing Ren, Meng Xia, Boxing Li, and Emily LeBlanc. *What Follows First Component Attainment? Claim and Evidence Revision under Component-Level Automated Feedback.* Full paper, LAK 2027.
+> Liujing Ren, Boxing Li, Emily LeBlanc, and Meng Xia. *What Follows First Component Attainment? Claim and Evidence Revision under Component-Level Automated Feedback.* Full paper, LAK 2027.
 
 ## Files
 
